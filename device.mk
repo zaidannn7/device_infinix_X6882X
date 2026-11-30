@@ -443,7 +443,11 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/mediatek/libaedv \
     hardware/google/interfaces \
     hardware/google/pixel \
+    hardware/millennium \
     hardware/millennium/libtranlog
+
+# Use the platform VNDK compatibility libraries.
+PRODUCT_SOURCE_ROOT_DIRS += -hardware/millennium/vndk
 
 # Speed profile services and wifi-service to reduce RAM and storage.
 PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
