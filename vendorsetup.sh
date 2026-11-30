@@ -26,6 +26,11 @@ if [ ! -d hardware/millennium ]; then
 fi
 
 RET=0
+
+# The platform policy already labels this proc node as proc_dirty.
+sed -i '\|^genfscon[[:space:]]\+proc[[:space:]]\+/sys/vm/dirty_writeback_centisecs[[:space:]]\+u:object_r:proc_dirty:s0[[:space:]]*$|d' \
+    device/mediatek/sepolicy_vndr/basic/non_plat/genfs_contexts || RET=$?
+
 echo "- Applying Aperture Mediatek HFPS Mode"
 cd packages/apps/Aperture
 curl https://raw.githubusercontent.com/jvaswb/patches/refs/heads/sixteen/packages/apps/Aperture/0001-Aperture-Enable-MediaTek-HFPS-Mode-for-60-FPS-video-.patch | git am || {
