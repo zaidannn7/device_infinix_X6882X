@@ -1,5 +1,30 @@
 #!/bin/bash
 
+# Device dependencies
+if [ ! -d vendor/infinix/X6882 ]; then
+  git clone -b lineage-24.0 https://github.com/javas-prjkt/vendor_infinix_X6882.git vendor/infinix/X6882
+fi
+
+if [ ! -d device/infinix/X6882-kernel ]; then
+  git clone -b lineage-23.0 https://github.com/javas-prjkt/device_infinix_X6882-kernel.git device/infinix/X6882-kernel
+fi
+
+if [ ! -d device/mediatek/sepolicy_vndr ]; then
+  git clone -b sixteen https://github.com/MillenniumOSS/android_device_mediatek_sepolicy_vndr.git device/mediatek/sepolicy_vndr
+fi
+
+if [ ! -d hardware/mediatek ]; then
+  git clone -b sixteen https://github.com/X6882-build/android_hardware_mediatek2 hardware/mediatek
+fi
+
+if [ ! -d vendor/mediatek/ims ]; then
+  git clone -b sixteen-oem https://github.com/MillenniumOSS/android_vendor_mediatek_ims.git vendor/mediatek/ims
+fi
+
+if [ ! -d hardware/millennium ]; then
+  git clone -b sixteen https://github.com/MillenniumOSS/android_hardware_millennium.git hardware/millennium
+fi
+
 RET=0
 echo "- Applying Aperture Mediatek HFPS Mode"
 cd packages/apps/Aperture
