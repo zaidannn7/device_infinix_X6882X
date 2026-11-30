@@ -6,13 +6,6 @@
 soong_namespace {
 }
 
-cc_library_shared {
-    name: "libladder",
-    vendor: true,
-    srcs: ["shims/libladder.cpp"],
-    compile_multilib: "both",
-}
-
 cc_prebuilt_library_shared {
     name: "libbinder-v31",
     vendor: true,
