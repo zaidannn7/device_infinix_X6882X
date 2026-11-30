@@ -2,7 +2,7 @@
 
 # Device dependencies
 if [ ! -d vendor/infinix/X6882 ]; then
-  git clone -b lineage-24.0 https://github.com/javas-prjkt/vendor_infinix_X6882.git vendor/infinix/X6882
+  git clone --single-branch -b los-23.2 https://github.com/zaidannn7/device_infinix_X6882X.git vendor/infinix/X6882
 fi
 
 if [ ! -d device/infinix/X6882-kernel ]; then
