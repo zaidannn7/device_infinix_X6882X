@@ -443,7 +443,6 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/mediatek/libaedv \
     hardware/google/interfaces \
     hardware/google/pixel \
-    hardware/millennium \
     hardware/millennium/libtranlog
 
 # Speed profile services and wifi-service to reduce RAM and storage.
